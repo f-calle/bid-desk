@@ -93,6 +93,9 @@ test/fixtures/                three real pliegos (one scanned) and their confirm
   cleaning, Sauvola thresholding or 400 dpi oversampling) passed 7 to 8 of 12 hand-read quotes on the one
   scanned fixture. Page numbers and layout came through; single-word misreads from scan speckle broke
   the long quotes. No hosted engine has been measured.
+  Cloudflare has no fit (docs read 2026-12-10): Workers AI `toMarkdown` only extracts a PDF's existing
+  text and describes images instead of transcribing them, and AI Search OCR feeds a search index, with
+  no per-page text output and a 10 MiB limit.
 - Document download against the real portal and the real R2 bucket. Tests use a fake portal.
 - `/proveedores/rubro` response fields.
 - Sort order of `/contratos` and `/ofertas`.
