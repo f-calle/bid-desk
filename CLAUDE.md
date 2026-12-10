@@ -10,21 +10,29 @@ Owner: Fernando (FCT Dev). Decisions and their reasons are in Notion, under FCT 
 ## Where this stands (2026-12-10)
 
 - Back-office engine only. No product UI until a pilot is paid.
-- Built: DGCP client, process and line-item sync, D1 schema, PDF page text, citation check, agent schemas.
+- Built: DGCP client, process and line-item sync, D1 schema, PDF page text, document download into R2,
+  citation check, agent schemas.
 - Cloudflare resources exist: D1 `bid-desk`, R2 `bid-desk-files`. Nothing is deployed and the remote
   database has no tables yet.
-- Nothing has run against the live DGCP API or a real pliego.
+- Run by hand against the live API on 2026-12-10: `/procesos` and `/procesos/documentos` (9 requests), and
+  four portal downloads. Three of those pliegos are the fixtures in `test/fixtures/`.
+- `unpdf` reads digital pliegos cleanly and returns no text for scans, which are flagged `needs_ocr`.
+- The download code has only run in tests, against a fake portal. Nothing has been written to the real R2 bucket.
 
 ## Next tasks, in order
 
-1. Run `parsePdfPages` on two or three real pliegos, one of them scanned. Save them under
-   `test/fixtures/` and add tests. This decides whether `unpdf` is enough.
-2. Document download from `/procesos/documentos` into R2, with the per-page text stored beside it.
-3. `.docx` handling and the OCR path for scans.
-4. Company vault: `/proveedores` lookup by RNC and the expiry-date records.
-5. The audit agent, then the clarification agent, both validated with `src/agents/schemas.ts` and
+Done: real pliegos as fixtures (`npm run report:pliegos`), and document download into R2 with the
+per-page text beside each file (`src/documents/download.ts`).
+
+1. `.docx` handling and the OCR path for scans. Stored files wait with `parse_status` `unsupported`
+   or `needs_ocr`.
+2. Company vault: `/proveedores` lookup by RNC and the expiry-date records.
+3. The audit agent, then the clarification agent, both validated with `src/agents/schemas.ts` and
    passed through `checkAudit`.
-6. Price benchmark query, then the contract history backfill (24 months, bulk CSV, GitHub Action).
+4. Price benchmark query, then the contract history backfill (24 months, bulk CSV, GitHub Action).
+
+Known gap: `guessDocumentRole` tags some files as `ficha_tecnica` from `tipo_documento` when the name
+says otherwise (seen live: "AUTORIZACION MAE.PDF", "DICTAMEN.PDF", "Acto de inicio.pdf").
 
 Catalog line matching comes only after a paid pilot. A tender feed UI is last, if ever.
 

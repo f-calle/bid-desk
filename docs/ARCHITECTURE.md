@@ -48,10 +48,13 @@ src/dgcp/client.ts            API client: spacing, retries, pagination, request 
 src/dgcp/normalize.ts         type fixes and derived fields
 src/ingestion/sync.ts         processes and line items into D1
 src/documents/parse.ts        PDF to per-page text, scan detection
+src/documents/quality.ts      per-page empty or garbled check
+src/documents/download.ts     document list into D1, files and per-page text into R2
 src/documents/classify.ts     first guess at which file is the pliego
 src/agents/schemas.ts         output contracts for the audit and the clarifications
 src/agents/citations.ts       quote-on-page check and verdict rules
-test/                         runs inside the Workers runtime with a local D1
+test/                         runs inside the Workers runtime with a local D1 and R2
+test/fixtures/                three real pliegos (one scanned) and their confirmed baselines
 ```
 
 ## Rules enforced in code
@@ -68,12 +71,15 @@ test/                         runs inside the Workers runtime with a local D1
 
 - DGCP client, normalization, process and line-item sync with resumable runs
 - D1 schema for processes, documents, contracts, company vault, audits and sync log
-- PDF page text and the citation check
+- PDF page text and the citation check, tested on three real pliegos
+- Document download: one fetch per file, original in R2 at `processes/{codigo}/{DocumentId}/original.{ext}`,
+  per-page text beside it as `pages.json`. Only the portal host is accepted. Files over 40 MB are refused.
 - Agent output schemas
 
 ## Not built yet
 
-- Document download to R2, `.docx` conversion, OCR path for scans
+- `.docx` conversion and the OCR path for scans (files are stored, marked `unsupported` or `needs_ocr`)
+- A trigger for document download. It is a function called by hand; no route or queue calls it yet
 - Contract history backfill (GitHub Action, bulk CSV into D1)
 - Company vault endpoints and the `/proveedores` lookup
 - The audit and clarification agents, and the price benchmark query
@@ -81,7 +87,10 @@ test/                         runs inside the Workers runtime with a local D1
 
 ## Not verified
 
-- PDF text extraction on real pliegos. The test uses a generated PDF.
+- PDF text extraction beyond three pliegos. Two digital files read cleanly on every page; a scan returned
+  no text. Garbled-page detection is a heuristic and has not met a real garbled page.
+- Document download against the real portal and the real R2 bucket. Tests use a fake portal.
 - `/proveedores/rubro` response fields.
 - Sort order of `/contratos` and `/ofertas`.
-- Whether the portal rate-limits or blocks downloads from Cloudflare IPs.
+- Whether the portal rate-limits or blocks downloads from Cloudflare IPs. Four downloads from a laptop
+  on 2026-12-10 worked with a plain request.
