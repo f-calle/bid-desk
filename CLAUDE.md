@@ -31,9 +31,6 @@ per-page text beside each file (`src/documents/download.ts`).
    passed through `checkAudit`.
 4. Price benchmark query, then the contract history backfill (24 months, bulk CSV, GitHub Action).
 
-Known gap: `guessDocumentRole` tags some files as `ficha_tecnica` from `tipo_documento` when the name
-says otherwise (seen live: "AUTORIZACION MAE.PDF", "DICTAMEN.PDF", "Acto de inicio.pdf").
-
 Catalog line matching comes only after a paid pilot. A tender feed UI is last, if ever.
 
 ## Rules

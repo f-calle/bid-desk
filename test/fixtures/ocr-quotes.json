@@ -1,0 +1,18 @@
+{
+  "note": "Quotes read by eye from the rendered pages of the scanned pliego, before any OCR was run. Used to measure an OCR engine: OCR the file, parse it, and count how many of these pass verifyCitation on the stated page.",
+  "file": "AYUNTAMIENTO-STGO-DAF-CM-2026-0138-pliego.pdf",
+  "quotes": [
+    { "page": 1, "quote": "PLIEGO DE CONDICIONES PARA LA CONTRATACIÓN DE SERVICIOS" },
+    { "page": 1, "quote": "REFERENCIA: AYUNTAMIENTO STGO-DAF-CM-2026-0138" },
+    { "page": 2, "quote": "El Ayuntamiento del Municipio de Santiago constituye la instancia del Gobierno Municipal de la Ciudad de Santiago de los Caballeros, municipio de la provincia Santiago de la República Dominicana." },
+    { "page": 2, "quote": "dicha contratación ha sido clasificada bajo el rubro -clase-90101602, por lo que los oferentes deberán tener preferiblemente la actividad comercial" },
+    { "page": 2, "quote": "Las especificaciones técnicas describen todos los elementos, condiciones, parámetros, requisitos que deben cubrir los oferentes/proponentes en sus ofertas para ser consideradas, a fines de adjudicación." },
+    { "page": 7, "quote": "Las muestras serán evaluadas bajo el criterio CONFORME/NO CONFORME en cada uno de los aspectos descritos numeral 2, en las especificaciones técnicas, de acuerdo a la siguiente tabla:" },
+    { "page": 7, "quote": "De no cumplirse con uno cualquiera de los requerimientos, el oferente/proponente quedará descalificado y en consecuencia su oferta será desestimada" },
+    { "page": 7, "quote": "Esta documentación solo podrá ser evaluada bajo la metodología CUMPLE/NO CUMPLE." },
+    { "page": 15, "quote": "Efecto de la incertidumbre sobre los objetivos. Puede ser positivo, negativo o ambos, y puede abordar, crear o resultar en oportunidades y amenazas." },
+    { "page": 15, "quote": "Persona natural o jurídica, competente responsable de dirigir o supervisar la ejecución del contrato de acuerdo con lo establecido en éste y en el pliego de condiciones." },
+    { "page": 15, "quote": "de acuerdo con lo previsto en el artículo 68 de la ley 47-25." },
+    { "page": 15, "quote": "Los peritos designados no podrán tener conflicto de interés potencial ni real con los oferentes ni con el objeto de la contratación." }
+  ]
+}
