@@ -89,6 +89,10 @@ test/fixtures/                three real pliegos (one scanned) and their confirm
 
 - PDF text extraction beyond three pliegos. Two digital files read cleanly on every page; a scan returned
   no text. Garbled-page detection is a heuristic and has not met a real garbled page.
+- An OCR engine good enough for the citation check. Tesseract through `ocrmypdf` (Spanish, with deskew,
+  cleaning, Sauvola thresholding or 400 dpi oversampling) passed 7 to 8 of 12 hand-read quotes on the one
+  scanned fixture. Page numbers and layout came through; single-word misreads from scan speckle broke
+  the long quotes. No hosted engine has been measured.
 - Document download against the real portal and the real R2 bucket. Tests use a fake portal.
 - `/proveedores/rubro` response fields.
 - Sort order of `/contratos` and `/ofertas`.
