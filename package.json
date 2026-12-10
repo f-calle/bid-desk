@@ -8,6 +8,7 @@
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "report:pliegos": "vitest run test/pliegos.test.ts --silent=false",
     "db:migrate:local": "wrangler d1 migrations apply bid-desk --local",
     "db:migrate:remote": "wrangler d1 migrations apply bid-desk --remote"
   },

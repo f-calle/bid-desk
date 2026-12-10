@@ -1,0 +1,42 @@
+{
+  "AYUNTAMIENTO-STGO-DAF-CM-2026-0138-pliego.pdf": {
+    "pageCount": 20,
+    "needsOcr": true,
+    "emptyPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    "garbledPages": []
+  },
+  "DIE-CCC-CS-2026-0001-pliego.pdf": {
+    "pageCount": 76,
+    "needsOcr": false,
+    "emptyPages": [],
+    "garbledPages": [],
+    "quotes": [
+      {
+        "page": 30,
+        "quote": "Certificado de vigencia de matrícula profesional del Colegio de Ingenieros, Arquitectos y Agrimensores (CODIA) del ingeniero geotécnico propuesto"
+      },
+      {
+        "page": 31,
+        "quote": "Estados Financieros de los dos últimos (2) ejercicios contables, debidamente auditados, firmados y sellados por un Contador Público Autorizado en todas sus páginas."
+      },
+      { "page": 31, "quote": "Declaración jurada de no Conflictos de Intereses con el trabajo a realizar." }
+    ]
+  },
+  "INAPA-CCC-CP-2026-0041-pliego.pdf": {
+    "pageCount": 38,
+    "needsOcr": false,
+    "emptyPages": [],
+    "garbledPages": [],
+    "quotes": [
+      { "page": 12, "quote": "La oferta técnica debe estar presentada en hoja timbrada y sellada." },
+      {
+        "page": 13,
+        "quote": "Las ofertas presentadas por los oferentes deben estar vigentes hasta el 12 de abril del 2027."
+      },
+      {
+        "page": 13,
+        "quote": "Póliza por un monto equivalente a uno por ciento (1%) del monto de la oferta a presentar. Si se trata de un oferente certificado como MIPYME no será exigida la fianza de seguro."
+      }
+    ]
+  }
+}
