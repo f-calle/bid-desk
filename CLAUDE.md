@@ -24,11 +24,11 @@ Owner: Fernando (FCT Dev). Decisions and their reasons are in Notion, under FCT 
 Done: real pliegos as fixtures (`npm run report:pliegos`), and document download into R2 with the
 per-page text beside each file (`src/documents/download.ts`).
 
-1. The OCR path for scans. Stored files wait with `parse_status` `needs_ocr`. Tesseract (`ocrmypdf -l spa`)
-   was measured on the Santiago scan on 2026-12-10: 7 to 8 of the 12 hand-read quotes in
-   `test/fixtures/ocr-quotes.json` passed `verifyCitation`, across five settings. That is not enough on its
-   own. Next: score a hosted OCR engine against the same quotes before choosing.
-   `.docx` is deferred until a pilot tender needs one (stored as `unsupported`).
+1. The OCR path for scans. Stored files wait with `parse_status` `needs_ocr`. Measured on the Santiago scan
+   on 2026-12-10 with the 12 hand-read quotes in `test/fixtures/ocr-quotes.json`: Google Document AI passed
+   11 of 12, Tesseract (`ocrmypdf -l spa`) 7 to 8. Build the path on Document AI. A test processor exists:
+   project `data-projects-412423`, location `us`, name `bid-desk-ocr-test`. The Worker still needs its own
+   credentials as a secret. `.docx` is deferred until a pilot tender needs one (stored as `unsupported`).
 2. Company vault: `/proveedores` lookup by RNC and the expiry-date records.
 3. The audit agent, then the clarification agent, both validated with `src/agents/schemas.ts` and
    passed through `checkAudit`.

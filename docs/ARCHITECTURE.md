@@ -89,13 +89,18 @@ test/fixtures/                three real pliegos (one scanned) and their confirm
 
 - PDF text extraction beyond three pliegos. Two digital files read cleanly on every page; a scan returned
   no text. Garbled-page detection is a heuristic and has not met a real garbled page.
-- An OCR engine good enough for the citation check. Tesseract through `ocrmypdf` (Spanish, with deskew,
-  cleaning, Sauvola thresholding or 400 dpi oversampling) passed 7 to 8 of 12 hand-read quotes on the one
-  scanned fixture. Page numbers and layout came through; single-word misreads from scan speckle broke
-  the long quotes. No hosted engine has been measured.
-  Cloudflare has no fit (docs read 2026-12-10): Workers AI `toMarkdown` only extracts a PDF's existing
-  text and describes images instead of transcribing them, and AI Search OCR feeds a search index, with
-  no per-page text output and a 10 MiB limit.
+- OCR beyond one scan. Measured on 2026-12-10 against the 12 hand-read quotes in
+  `test/fixtures/ocr-quotes.json` (20-page Santiago scan):
+  - Google Document AI, OCR processor `pretrained-ocr-v2.1-2024-08-07`: 11 of 12 pass. Text comes back per
+    page. The one miss is not an OCR error (see the next point).
+  - Tesseract through `ocrmypdf` (Spanish; deskew, cleaning, Sauvola thresholding or 400 dpi oversampling):
+    7 to 8 of 12. Single-word misreads from scan speckle broke the long quotes.
+  - Cloudflare has no fit (docs read 2026-12-10): Workers AI `toMarkdown` only extracts a PDF's existing
+    text and describes images instead of transcribing them, and AI Search OCR feeds a search index, with
+    no per-page text output and a 10 MiB limit.
+- `verifyCitation` on a number broken across lines. The page prints "ley 47-" and "25" on the next line.
+  The normalizer only rejoins a hyphenated word when letters sit on both sides, so the quote
+  "ley 47-25" fails on correct text. Not changed; it needs Fernando's say-so.
 - Document download against the real portal and the real R2 bucket. Tests use a fake portal.
 - `/proveedores/rubro` response fields.
 - Sort order of `/contratos` and `/ofertas`.
