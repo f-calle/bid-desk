@@ -11,7 +11,7 @@ Owner: Fernando (FCT Dev). Decisions and their reasons are in Notion, under FCT 
 
 - Back-office engine only. No product UI until a pilot is paid.
 - Built: DGCP client, process and line-item sync, D1 schema, PDF page text, document download into R2,
-  citation check, agent schemas.
+  citation check, OCR for scans (Google Document AI), agent schemas.
 - Cloudflare resources exist: D1 `bid-desk`, R2 `bid-desk-files`. Nothing is deployed and the remote
   database has no tables yet.
 - Run by hand against the live API on 2026-12-10: `/procesos` and `/procesos/documentos` (9 requests), and
@@ -21,18 +21,19 @@ Owner: Fernando (FCT Dev). Decisions and their reasons are in Notion, under FCT 
 
 ## Next tasks, in order
 
-Done: real pliegos as fixtures (`npm run report:pliegos`), and document download into R2 with the
-per-page text beside each file (`src/documents/download.ts`).
+Done: real pliegos as fixtures (`npm run report:pliegos`), document download into R2 with the
+per-page text beside each file (`src/documents/download.ts`), and OCR of scans (`src/documents/ocr.ts`).
 
-1. The OCR path for scans. Stored files wait with `parse_status` `needs_ocr`. Measured on the Santiago scan
-   on 2026-12-10 with the 12 hand-read quotes in `test/fixtures/ocr-quotes.json`: Google Document AI passed
-   11 of 12, Tesseract (`ocrmypdf -l spa`) 7 to 8. Build the path on Document AI. A test processor exists:
-   project `data-projects-412423`, location `us`, name `bid-desk-ocr-test`. The Worker still needs its own
-   credentials as a secret. `.docx` is deferred until a pilot tender needs one (stored as `unsupported`).
-2. Company vault: `/proveedores` lookup by RNC and the expiry-date records.
-3. The audit agent, then the clarification agent, both validated with `src/agents/schemas.ts` and
+1. Company vault: `/proveedores` lookup by RNC and the expiry-date records.
+2. The audit agent, then the clarification agent, both validated with `src/agents/schemas.ts` and
    passed through `checkAudit`.
-4. Price benchmark query, then the contract history backfill (24 months, bulk CSV, GitHub Action).
+3. Price benchmark query, then the contract history backfill (24 months, bulk CSV, GitHub Action).
+
+Open on OCR: the Worker has no Google credentials yet. It needs a service account on project
+`data-projects-412423` with the role Document AI API User, its JSON key set with
+`wrangler secret put GOOGLE_SERVICE_ACCOUNT_JSON`. The processor (`bid-desk-ocr-test`, location `us`) is in
+`wrangler.jsonc`. The OCR code has only run against a fake Document AI replaying recorded text.
+`.docx` is deferred until a pilot tender needs one (stored as `unsupported`).
 
 Catalog line matching comes only after a paid pilot. A tender feed UI is last, if ever.
 

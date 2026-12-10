@@ -59,6 +59,9 @@ export interface DownloadOptions {
 export interface StoredPages extends ParsedPdf {
   documentId: number;
   sha256: string;
+  /** Where the text came from. Missing means the PDF's own text layer. */
+  textSource?: "pdf" | "ocr";
+  ocrProcessor?: string;
 }
 
 /**
@@ -160,7 +163,7 @@ export async function storeDocument(env: Env, row: DocumentRow, fetchFn: typeof 
   let pagesKey: string | null = null;
   let pageCount: number | null = null;
   let needsOcr = false;
-  let parseStatus: ParseStatus = "unsupported"; // .docx and the rest wait for task 3
+  let parseStatus: ParseStatus = "unsupported"; // .docx and the rest are not read yet
 
   if (pdf) {
     try {

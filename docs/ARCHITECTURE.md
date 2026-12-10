@@ -51,6 +51,7 @@ src/documents/parse.ts        PDF to per-page text, scan detection
 src/documents/quality.ts      per-page empty or garbled check
 src/documents/download.ts     document list into D1, files and per-page text into R2
 src/documents/classify.ts     first guess at which file is the pliego
+src/documents/ocr.ts          scans to per-page text with Google Document AI
 src/agents/schemas.ts         output contracts for the audit and the clarifications
 src/agents/citations.ts       quote-on-page check and verdict rules
 test/                         runs inside the Workers runtime with a local D1 and R2
@@ -74,12 +75,18 @@ test/fixtures/                three real pliegos (one scanned) and their confirm
 - PDF page text and the citation check, tested on three real pliegos
 - Document download: one fetch per file, original in R2 at `processes/{codigo}/{DocumentId}/original.{ext}`,
   per-page text beside it as `pages.json`. Only the portal host is accepted. Files over 40 MB are refused.
+- OCR for scans (`src/documents/ocr.ts`): a stored file marked `needs_ocr` is sent to Google Document AI,
+  10 pages per request, and its text is saved as the same `pages.json`, marked `textSource: "ocr"`. The
+  row becomes `parsed` and keeps `needs_ocr = 1` as the record that it is a scan. Any failed request or
+  missing page leaves the document waiting. The Worker signs in with a service account key held in the
+  secret `GOOGLE_SERVICE_ACCOUNT_JSON`; the processor name is the var `DOCAI_PROCESSOR`.
 - Agent output schemas
 
 ## Not built yet
 
-- `.docx` conversion and the OCR path for scans (files are stored, marked `unsupported` or `needs_ocr`)
-- A trigger for document download. It is a function called by hand; no route or queue calls it yet
+- `.docx` conversion (files are stored, marked `unsupported`)
+- A trigger for document download and for OCR. Both are functions called by hand; no route or queue calls them yet
+- The Google service account for OCR. Until its key is set as a secret, OCR cannot run in the Worker
 - Contract history backfill (GitHub Action, bulk CSV into D1)
 - Company vault endpoints and the `/proveedores` lookup
 - The audit and clarification agents, and the price benchmark query
@@ -93,12 +100,16 @@ test/fixtures/                three real pliegos (one scanned) and their confirm
   `test/fixtures/ocr-quotes.json` (20-page Santiago scan):
   - Google Document AI, OCR processor `pretrained-ocr-v2.1-2024-08-07`: 11 of 12 pass. Text comes back per
     page. The one miss was a number broken across lines ("ley 47-" / "25"), which the citation
-    check now handles, so all 12 should pass on a rerun. Not rerun.
+    check now handles: the text recorded from that run (`test/fixtures/santiago-docai-pages.json`)
+    passes 12 of 12 in `test/ocr.test.ts`.
   - Tesseract through `ocrmypdf` (Spanish; deskew, cleaning, Sauvola thresholding or 400 dpi oversampling):
     7 to 8 of 12. Single-word misreads from scan speckle broke the long quotes.
   - Cloudflare has no fit (docs read 2026-12-10): Workers AI `toMarkdown` only extracts a PDF's existing
     text and describes images instead of transcribing them, and AI Search OCR feeds a search index, with
     no per-page text output and a 10 MiB limit.
+- The OCR code against the real service. Its tests replay the recorded page text through a fake
+  Document AI; the request shape matches the hand-run call of 2026-12-10, but `src/documents/ocr.ts`
+  itself has not called Google, and the service account sign-in has only met a fake token endpoint.
 - Document download against the real portal and the real R2 bucket. Tests use a fake portal.
 - `/proveedores/rubro` response fields.
 - Sort order of `/contratos` and `/ofertas`.

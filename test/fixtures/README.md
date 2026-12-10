@@ -27,3 +27,9 @@ text extraction holds up on real files. At least one should be a scan.
 `verifyCitation`, so they prove the page numbering and the text match what a reader sees.
 
 A PDF with no entry in `expected.json` fails the test, so every fixture has a confirmed baseline.
+
+## OCR files
+
+- `ocr-quotes.json`: 12 quotes read by eye from the Santiago scan, the scorecard for any OCR engine.
+- `santiago-docai-pages.json`: the per-page text Google Document AI returned for that scan on
+  2026-12-10. `test/ocr.test.ts` replays it through a fake Document AI, so no test calls Google.
