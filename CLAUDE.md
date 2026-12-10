@@ -1,0 +1,72 @@
+# bid-desk
+
+Engine that audits Dominican public tenders (DGCP) against a supplier's profile. It produces a
+compliance audit with page citations, a price benchmark from past awards, and drafted clarification
+questions. Read `docs/ARCHITECTURE.md` before changing anything: it lists what is built, what is not,
+and what is unverified.
+
+Owner: Fernando (FCT Dev). Decisions and their reasons are in Notion, under FCT Dev Decisions.
+
+## Where this stands (2026-12-10)
+
+- Back-office engine only. No product UI until a pilot is paid.
+- Built: DGCP client, process and line-item sync, D1 schema, PDF page text, citation check, agent schemas.
+- Cloudflare resources exist: D1 `bid-desk`, R2 `bid-desk-files`. Nothing is deployed and the remote
+  database has no tables yet.
+- Nothing has run against the live DGCP API or a real pliego.
+
+## Next tasks, in order
+
+1. Run `parsePdfPages` on two or three real pliegos, one of them scanned. Save them under
+   `test/fixtures/` and add tests. This decides whether `unpdf` is enough.
+2. Document download from `/procesos/documentos` into R2, with the per-page text stored beside it.
+3. `.docx` handling and the OCR path for scans.
+4. Company vault: `/proveedores` lookup by RNC and the expiry-date records.
+5. The audit agent, then the clarification agent, both validated with `src/agents/schemas.ts` and
+   passed through `checkAudit`.
+6. Price benchmark query, then the contract history backfill (24 months, bulk CSV, GitHub Action).
+
+Catalog line matching comes only after a paid pilot. A tender feed UI is last, if ever.
+
+## Rules
+
+DGCP data:
+
+- At most 30 requests a minute, through `DgcpClient` only. Never call the API from a loop that
+  bypasses it. No continuous polling: sync runs four times a day, after the warehouse refreshes.
+- Never proxy the DGCP API live for a user. Serve from D1 and R2.
+- Field names come from live samples, not from a schema. Keep the `raw` column on every synced row,
+  and put type fixes in `src/dgcp/normalize.ts` only.
+- Fetch each portal document once and cache it. Do not scrape the transactional portal.
+- Store no supplier contact data (names, phones, emails) from `/proveedores`.
+
+Audit output:
+
+- Every finding carries a citation: document, page, verbatim quote. No exceptions.
+- Quotes are verified in code against the page text. Do not weaken `verifyCitation` to make a test pass.
+- The model does no date or price arithmetic. That is done in code and SQL.
+- Unit prices exclude ITBIS.
+- Processes published before 2026-01-28 fall under Ley 340-06, later ones under Ley 47-25.
+  Cite the right one.
+- The tool never submits anything to the SECP. A person reviews and files.
+
+Code:
+
+- TypeScript on Cloudflare Workers. D1 for data, R2 for files, Zod for validation.
+- Schema changes go in a new numbered file in `migrations/`. Never edit an applied migration.
+- Tests run inside the Workers runtime (`npm test`). Run `npm run typecheck` and `npm test` before
+  every commit.
+- Model ids live in config, not in code.
+- No secrets in the repo. Use `wrangler secret` and GitHub repository secrets.
+- Use wrangler and the Cloudflare API for deploys and config, not the dashboard.
+- Deploy is a manual GitHub Action. Do not deploy or apply remote migrations without Fernando's say-so.
+
+## Commands
+
+```sh
+npm install
+npm run typecheck
+npm test
+npm run db:migrate:local
+npm run dev
+```
