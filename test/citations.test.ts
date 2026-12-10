@@ -36,6 +36,18 @@ describe("normalizeForMatch", () => {
   it("ignores accents, case, spacing and line-break hyphens", () => {
     expect(normalizeForMatch("Garantía  de\nSERIEDAD equiva-\nlente")).toBe("garantia de seriedad equivalente");
   });
+
+  // Seen on a real pliego: "artículo 68 de la ley 47-" at the end of a line, "25." on the next.
+  it("keeps the hyphen of a number broken across lines", () => {
+    expect(normalizeForMatch("artículo 68 de la ley 47-\n25.")).toBe("articulo 68 de la ley 47-25.");
+    expect(normalizeForMatch("STGO-DAF-CM-2026- \n 0138")).toBe("stgo-daf-cm-2026-0138");
+    expect(normalizeForMatch("ley 47–\n25")).toBe("ley 47-25");
+  });
+
+  it("does not join numbers that are only next to each other", () => {
+    expect(normalizeForMatch("ley 47\n25 de enero")).toBe("ley 47 25 de enero");
+    expect(normalizeForMatch("del 10 - 20 de mayo")).toBe("del 10 - 20 de mayo");
+  });
 });
 
 describe("checkAudit", () => {

@@ -4,6 +4,8 @@ import type { AuditResult, Citation } from "./schemas";
 /**
  * Makes text comparable: joins words hyphenated across a line break, strips
  * accents, lowercases, unifies quote and dash characters, collapses whitespace.
+ * A number broken across lines after its hyphen ("ley 47-" / "25") keeps the
+ * hyphen and loses only the break, because there the hyphen is part of the number.
  */
 export function normalizeForMatch(text: string): string {
   return text
@@ -14,6 +16,7 @@ export function normalizeForMatch(text: string): string {
     .replace(/[‘’‚´`]/g, "'")
     .replace(/[“”„«»]/g, '"')
     .replace(/[‐-―]/g, "-")
+    .replace(/(\d)-[ \t]*\n\s*(\d)/g, "$1-$2")
     .replace(/\s+/g, " ")
     .trim();
 }
