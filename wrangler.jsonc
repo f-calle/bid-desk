@@ -15,7 +15,7 @@
     {
       "binding": "DB",
       "database_name": "bid-desk",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "273f1de2-369f-4ba7-91c3-4234ed2052c6",
       "migrations_dir": "migrations"
     }
   ],
