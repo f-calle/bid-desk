@@ -86,7 +86,7 @@ test/fixtures/                three real pliegos (one scanned) and their confirm
 
 - `.docx` conversion (files are stored, marked `unsupported`)
 - A trigger for document download and for OCR. Both are functions called by hand; no route or queue calls them yet
-- The Google service account for OCR. Until its key is set as a secret, OCR cannot run in the Worker
+- The OCR secret on the Worker. The service account exists; its key is not set with `wrangler secret` yet
 - Contract history backfill (GitHub Action, bulk CSV into D1)
 - Company vault endpoints and the `/proveedores` lookup
 - The audit and clarification agents, and the price benchmark query
@@ -107,9 +107,10 @@ test/fixtures/                three real pliegos (one scanned) and their confirm
   - Cloudflare has no fit (docs read 2026-12-10): Workers AI `toMarkdown` only extracts a PDF's existing
     text and describes images instead of transcribing them, and AI Search OCR feeds a search index, with
     no per-page text output and a 10 MiB limit.
-- The OCR code against the real service. Its tests replay the recorded page text through a fake
-  Document AI; the request shape matches the hand-run call of 2026-12-10, but `src/documents/ocr.ts`
-  itself has not called Google, and the service account sign-in has only met a fake token endpoint.
+- OCR inside the Worker. On 2026-12-10 `src/documents/ocr.ts` was run from a laptop against the real
+  service with the service account key: the Santiago scan (20 pages) took about 11 seconds, every page
+  matched the recorded text, and 12 of 12 quotes passed. It has not run in a deployed Worker, the key is
+  not yet a Worker secret, and only this one scan has been read.
 - Document download against the real portal and the real R2 bucket. Tests use a fake portal.
 - `/proveedores/rubro` response fields.
 - Sort order of `/contratos` and `/ofertas`.

@@ -29,10 +29,11 @@ per-page text beside each file (`src/documents/download.ts`), and OCR of scans (
    passed through `checkAudit`.
 3. Price benchmark query, then the contract history backfill (24 months, bulk CSV, GitHub Action).
 
-Open on OCR: the Worker has no Google credentials yet. It needs a service account on project
-`data-projects-412423` with the role Document AI API User, its JSON key set with
-`wrangler secret put GOOGLE_SERVICE_ACCOUNT_JSON`. The processor (`bid-desk-ocr-test`, location `us`) is in
-`wrangler.jsonc`. The OCR code has only run against a fake Document AI replaying recorded text.
+Open on OCR: the service account `bid-desk-ocr@data-projects-412423.iam.gserviceaccount.com` exists (role
+Document AI API User). Its key is on Fernando's laptop at `~/.config/bid-desk/google-ocr-key.json`, outside
+the repo, and still has to be set with `wrangler secret put GOOGLE_SERVICE_ACCOUNT_JSON` at first deploy.
+The OCR code read the Santiago scan through the real service from a laptop (12 of 12 quotes); it has not
+run in a deployed Worker. The processor (`bid-desk-ocr-test`, location `us`) is in `wrangler.jsonc`.
 `.docx` is deferred until a pilot tender needs one (stored as `unsupported`).
 
 Catalog line matching comes only after a paid pilot. A tender feed UI is last, if ever.
